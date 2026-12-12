@@ -16,7 +16,7 @@ opt-level = 3
 embassy-time = "0.5.1"
 embassy-futures = "0.1.2"
 embassy-executor = "0.10"
-embassy-sync = "0.8"
+embassy-sync = "0.9"
 embedded-io-async = "0.7"
 heapless = "0.9"
 static_cell = "2"
@@ -24,10 +24,10 @@ esp-hal = "1.1.0"
 esp-rtos = "0.3.0"
 esp-bootloader-esp-idf = "0.5"
 esp-radio = { version = "0.18.0", default-features = false }
-esp-alloc = "0.10"
-bt-hci = "0.10"
+esp-alloc = "0.12"
+bt-hci = "0.11"
 embedded-io = "0.7"
-esp-println = { version = "0.17.0", default-features = false }
+esp-println = { version = "0.19.0", default-features = false }
 log = "0.4"
 rand_core = { version = "0.6", default-features = false }
 embassy-net = "0.9.0"
