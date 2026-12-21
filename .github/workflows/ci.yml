@@ -566,6 +566,7 @@ jobs:
       - name: Install Xtensa toolchain
         uses: esp-rs/xtensa-toolchain@v1.6
         with:
+          version: 1.98.1.0 # pinned: see the commit that added it; dropped with the esp-hal move
           default: true
           buildtargets: esp32,esp32s3,esp32c3
           ldproxy: false
@@ -661,6 +662,7 @@ jobs:
         if: steps.chipfilter.outputs.keep == 'true'
         uses: esp-rs/xtensa-toolchain@v1.6
         with:
+          version: 1.98.1.0 # pinned: see the commit that added it; dropped with the esp-hal move
           default: true
           buildtargets: esp32,esp32s3
           ldproxy: false
