@@ -1011,7 +1011,7 @@ dependencies = [
 [[package]]
 name = "embassy-stm32f469i-disco"
 version = "0.1.0"
-source = "git+https://github.com/Amperstrand/embassy-stm32f469i-disco?rev=1c0dd34#1c0dd34e8cd4d86198eaaf2257afb438624a8d45"
+source = "git+https://github.com/Amperstrand/embassy-stm32f469i-disco?rev=9a12b6c#9a12b6c35acbcb22099404855e9fa13f9822af72"
 dependencies = [
  "cortex-m",
  "embassy-stm32",
