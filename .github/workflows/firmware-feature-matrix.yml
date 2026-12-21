@@ -8,6 +8,9 @@ on:
       - "crates/microfips-esp32c3/**"
       - ".github/workflows/firmware-feature-matrix.yml"
 
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # espup queries the GitHub API; unauthenticated, a shared runner's IP is rate-limited
+
 jobs:
   esp32-feature-matrix:
     runs-on: ubuntu-latest

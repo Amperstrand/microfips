@@ -34,6 +34,7 @@ permissions:
   contents: read
 
 env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # espup queries the GitHub API; unauthenticated, a shared runner's IP is rate-limited
   CANARY_MANIFEST: canary/fips-core-canary/Cargo.toml
   # Upstream is referenced ONLY through the Amperstrand mirror + commit
   # hashes, per the org interaction policy.
