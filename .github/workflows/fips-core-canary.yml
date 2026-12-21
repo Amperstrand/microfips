@@ -34,6 +34,7 @@ permissions:
   contents: read
 
 env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # espup queries the GitHub API; unauthenticated, a shared runner's IP is rate-limited
   CANARY_MANIFEST: canary/fips-core-canary/Cargo.toml
   # Upstream is referenced ONLY through the Amperstrand mirror + commit
   # hashes, per the org interaction policy.
@@ -88,6 +89,8 @@ jobs:
 
       - name: Install esp toolchain
         uses: esp-rs/xtensa-toolchain@v1.6 # same action/version as ci.yml build-firmware
+        with:
+          version: 1.98.1.0 # pinned, as ci.yml is; dropped with the esp-hal move
 
       - name: Install xtensa C compiler (crosstool, for secp256k1-sys)
         run: |
@@ -203,6 +206,8 @@ jobs:
       - name: Install esp toolchain
         if: matrix.toolchain == 'esp'
         uses: esp-rs/xtensa-toolchain@v1.6 # same action/version as ci.yml build-firmware
+        with:
+          version: 1.98.1.0 # pinned, as ci.yml is; dropped with the esp-hal move
 
       - name: Install xtensa C compiler (crosstool, for secp256k1-sys)
         if: matrix.toolchain == 'esp'

@@ -16,6 +16,7 @@ permissions:
   issues: read
 
 env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # espup queries the GitHub API; unauthenticated, a shared runner's IP is rate-limited
   # Deterministic build knobs (public test identities from the registry).
   # The generator·2 scalar is derived, not embedded (#134).
   DEVICE_NPUB_HEX_vps: "020e7a0da01a255cde106a202ef4f573676ef9e24f1c8176d03ae83a2a3a037d21"
@@ -41,6 +42,7 @@ jobs:
         # way ci.yml's firmware job does.
         uses: esp-rs/xtensa-toolchain@v1.6
         with:
+          version: 1.98.1.0 # pinned, as ci.yml is; dropped with the esp-hal move
           default: true
           buildtargets: esp32
           ldproxy: false
