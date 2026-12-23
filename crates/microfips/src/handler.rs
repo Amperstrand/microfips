@@ -18,11 +18,12 @@ use crate::stats::{
 };
 
 /// (#260 P1) Without the http-demo feature the firmware carries a
-/// minimal no-alloc service: every request answers 503 SERVICE
-/// UNAVAILABLE — the demo endpoints were the only routes, and they
-/// are alloc-only (format!/Vec). The no_std firmware never had a
-/// global allocator to run them; this makes the linker-level truth
-/// explicit.
+/// minimal no-alloc service: every request is answered with the
+/// structured `NotFound` reply (`ServiceError::NotFound`, which
+/// `ServiceError::status` maps to `ServiceStatus::NOT_FOUND`). The
+/// demo endpoints were the only routes, and they are alloc-only
+/// (format!/Vec). The no_std firmware never had a global allocator
+/// to run them; this makes the linker-level truth explicit.
 #[cfg(not(feature = "http-demo"))]
 pub struct NoService;
 
