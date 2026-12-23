@@ -10,6 +10,9 @@ on:
       - "crates/fips-identity/**"
       - "crates/microfips-esp-transport/**"
       - "crates/microfips-esp32/**"
+      # Its own file: a pull request that changes this workflow must run it
+      # (#272; the trap #259 documented for firmware-feature-matrix).
+      - ".github/workflows/m3-artifact-check.yml"
 
 permissions:
   contents: read
