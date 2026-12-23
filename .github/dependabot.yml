@@ -1,6 +1,16 @@
 # 2026-11-14 fleet rollout (owner decision, green-PR interview): updates
 # arrive GROUPED weekly instead of per-package PR streams — ends the
 # dependabot churn class behind the 40-PR backlog the fleet review triaged.
+#
+# 2026-12-23 (the owner's go, on the review of #292): the group leaves out
+# the crates whose bump is a breaking move that belongs to a tracked
+# decision — embassy-* (the embassy wave: embassy-usb 0.7, and the released
+# embassy-stm32 is still on the 0.6 line), esp-* (the esp-hal move and its
+# toolchain, #165: esp-alloc 0.12 asks for rustc 1.100, and the esp toolchain
+# is pinned at 1.98.1), bt-hci (it moves with them) and pcap-file (3.0 is a
+# source change in fips-decrypt). In one group those held the other twelve
+# red every week (#292). They still arrive — each as its own PR, which can
+# be closed on its own until its wave is called.
 version: 2
 updates:
   - package-ecosystem: cargo
@@ -10,5 +20,10 @@ updates:
     groups:
       cargo-dependencies:
         patterns: ["*"]
+        exclude-patterns:
+          - "embassy-*"
+          - "esp-*"
+          - "bt-hci"
+          - "pcap-file"
     commit-message:
       prefix: "build(deps)"
