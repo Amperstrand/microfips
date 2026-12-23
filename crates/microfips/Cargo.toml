@@ -75,4 +75,5 @@ static_cell = "2"
 
 # Display (via BSP git dep)
 embedded-graphics = { version = "0.8", optional = true }
-embassy-stm32f469i-disco = { git = "https://github.com/Amperstrand/embassy-stm32f469i-disco", rev = "9a12b6c", default-features = false, features = ["display", "touch"], optional = true }
+# The tag v0.3.0 (2ff1f2a): the BSP's first, board-run 2026-12-23 — the fleet's one pin for this board.
+embassy-stm32f469i-disco = { git = "https://github.com/Amperstrand/embassy-stm32f469i-disco", rev = "2ff1f2a", default-features = false, features = ["display", "touch"], optional = true }
