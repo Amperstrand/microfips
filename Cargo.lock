@@ -1010,8 +1010,8 @@ dependencies = [
 
 [[package]]
 name = "embassy-stm32f469i-disco"
-version = "0.1.0"
-source = "git+https://github.com/Amperstrand/embassy-stm32f469i-disco?rev=9a12b6c#9a12b6c35acbcb22099404855e9fa13f9822af72"
+version = "0.3.0"
+source = "git+https://github.com/Amperstrand/embassy-stm32f469i-disco?rev=2ff1f2a#2ff1f2af85350a7612c9827547cdf72a1fa77112"
 dependencies = [
  "cortex-m",
  "embassy-stm32",
@@ -1023,6 +1023,7 @@ dependencies = [
  "embedded-hal 1.0.0",
  "nt35510",
  "otm8009a",
+ "pdm-cic",
  "stm32-fmc",
  "stm32-metapac",
 ]
@@ -2717,6 +2718,11 @@ dependencies = [
  "derive-into-owned",
  "thiserror 1.0.69",
 ]
+
+[[package]]
+name = "pdm-cic"
+version = "0.1.0"
+source = "git+https://github.com/Amperstrand/embassy-stm32f469i-disco?rev=2ff1f2a#2ff1f2af85350a7612c9827547cdf72a1fa77112"
 
 [[package]]
 name = "picoserve"

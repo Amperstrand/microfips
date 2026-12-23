@@ -138,14 +138,15 @@ async fn main(_spawner: Spawner) {
         let mut sdram = embassy_stm32f469i_disco::sdram_init!(p);
         let _sdram_ok = sdram.test_quick();
         let framebuffer = sdram.into_bytes();
-        let ctrl = embassy_stm32f469i_disco::DisplayCtrl::new(
+        let ctrl = embassy_stm32f469i_disco::DisplayCtrl::try_new(
             framebuffer,
             p.LTDC,
             p.DSIHOST,
             p.PJ2, // DSI tearing-effect input
             p.PH7, // LCD reset
             embassy_stm32f469i_disco::BoardHint::ForceNt35510,
-        );
+        )
+        .expect("display init");
         _spawner.spawn(crate::display::display_task(ctrl).expect("display task spawn"));
     }
 
