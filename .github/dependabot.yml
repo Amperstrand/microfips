@@ -8,9 +8,10 @@
 # embassy-stm32 is still on the 0.6 line), esp-* (the esp-hal move and its
 # toolchain, #165: esp-alloc 0.12 asks for rustc 1.100, and the esp toolchain
 # is pinned at 1.98.1), bt-hci (it moves with them) and pcap-file (3.0 is a
-# source change in fips-decrypt). In one group those held the other twelve
+# source change in fips-decrypt). In one group those held the other eight
 # red every week (#292). They still arrive — each as its own PR, which can
-# be closed on its own until its wave is called.
+# be closed on its own until its wave is called. Under the split the group's
+# first PR was green (#299, 2026-12-23: fifteen checks, two firmware builds).
 version: 2
 updates:
   - package-ecosystem: cargo
