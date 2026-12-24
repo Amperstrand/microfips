@@ -980,7 +980,7 @@ dependencies = [
  "embassy-time",
  "embassy-time-driver",
  "embassy-time-queue-utils",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "embassy-usb-synopsys-otg 0.3.3",
  "embedded-can",
  "embedded-hal 0.2.7",
@@ -1072,6 +1072,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "embassy-sync"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23c06913a13bb2873162c05f7177f2f59c4835808a829c7c7315588463ae1c53"
+dependencies = [
+ "critical-section",
+ "embedded-io-async 0.7.0",
+ "futures-core",
+ "futures-sink",
+ "heapless 0.9.4",
+ "mutex-traits",
+]
+
+[[package]]
 name = "embassy-time"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1119,7 +1133,7 @@ dependencies = [
  "embassy-net-driver-channel",
  "embassy-sync 0.8.0",
  "embassy-time",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "embedded-io-async 0.7.0",
  "heapless 0.9.4",
  "ssmarshal",
@@ -1138,6 +1152,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "embassy-usb-driver"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "709b49b63e9d407dec4a3fb227d212f0469d885ecf0496fb7a2dc1dbbdd678c7"
+dependencies = [
+ "defmt 1.2.0",
+]
+
+[[package]]
 name = "embassy-usb-synopsys-otg"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1147,21 +1170,21 @@ dependencies = [
  "defmt 1.2.0",
  "embassy-sync 0.8.0",
  "embassy-time",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "portable-atomic",
 ]
 
 [[package]]
 name = "embassy-usb-synopsys-otg"
-version = "0.4.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6efd0c0e0b21bcf91b475b8fa47347c1df32c9a99728ae1e1b0e6625862dfd1a"
+checksum = "6cc8eac124b888ad2608a1b8be1b69471e7dd8aabd502b168642cc3688f22d42"
 dependencies = [
  "critical-section",
  "defmt 1.2.0",
- "embassy-sync 0.8.0",
- "embassy-time",
- "embassy-usb-driver",
+ "document-features",
+ "embassy-sync 0.9.0",
+ "embassy-usb-driver 0.3.0",
  "portable-atomic",
 ]
 
@@ -1425,7 +1448,7 @@ dependencies = [
  "embassy-embedded-hal",
  "embassy-futures",
  "embassy-sync 0.8.0",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "embassy-usb-synopsys-otg 0.3.3",
  "embedded-can",
  "embedded-hal 1.0.0",
@@ -2331,7 +2354,7 @@ dependencies = [
  "embassy-sync 0.8.0",
  "embassy-time",
  "embassy-usb",
- "embassy-usb-synopsys-otg 0.4.0",
+ "embassy-usb-synopsys-otg 0.5.0",
  "embedded-graphics",
  "heapless 0.9.4",
  "microfips-core",
@@ -2630,6 +2653,12 @@ dependencies = [
  "wasi",
  "windows-sys",
 ]
+
+[[package]]
+name = "mutex-traits"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3929f2b5633d29cf7b6624992e5f3c1e9334f1193423e12d17be4faf678cde3f"
 
 [[package]]
 name = "nb"
