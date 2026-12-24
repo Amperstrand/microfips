@@ -957,6 +957,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "embassy-net-driver-channel"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ffddaae579de56c144873a31fb8425261d121aff6c7b7a8e94d2ae5201bd330"
+dependencies = [
+ "embassy-sync 0.9.0",
+ "xarxa-driver",
+]
+
+[[package]]
 name = "embassy-stm32"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -980,7 +990,7 @@ dependencies = [
  "embassy-time",
  "embassy-time-driver",
  "embassy-time-queue-utils",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "embassy-usb-synopsys-otg 0.3.3",
  "embedded-can",
  "embedded-hal 0.2.7",
@@ -1016,7 +1026,7 @@ dependencies = [
  "cortex-m",
  "embassy-stm32",
  "embassy-time",
- "embassy-usb",
+ "embassy-usb 0.6.0",
  "embedded-display-controller",
  "embedded-graphics",
  "embedded-hal 0.2.7",
@@ -1072,6 +1082,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "embassy-sync"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23c06913a13bb2873162c05f7177f2f59c4835808a829c7c7315588463ae1c53"
+dependencies = [
+ "critical-section",
+ "embedded-io-async 0.7.0",
+ "futures-core",
+ "futures-sink",
+ "heapless 0.9.4",
+ "mutex-traits",
+]
+
+[[package]]
 name = "embassy-time"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1114,16 +1138,36 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a25746d8b152b72fbf2a217f489a083dbbe243f281f09184a1f2cfbe9bbb245f"
 dependencies = [
  "bitflags 2.13.1",
- "defmt 1.2.0",
  "embassy-futures",
- "embassy-net-driver-channel",
+ "embassy-net-driver-channel 0.4.0",
  "embassy-sync 0.8.0",
  "embassy-time",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "embedded-io-async 0.7.0",
  "heapless 0.9.4",
  "ssmarshal",
  "usbd-hid",
+]
+
+[[package]]
+name = "embassy-usb"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "14dc878959dadda5217b9694da5cf9d8aae9cb135684984abaef499f50db5a2b"
+dependencies = [
+ "aligned",
+ "bitflags 2.13.1",
+ "block-device-driver",
+ "defmt 1.2.0",
+ "document-features",
+ "embassy-futures",
+ "embassy-net-driver-channel 0.5.0",
+ "embassy-sync 0.9.0",
+ "embassy-time",
+ "embassy-usb-driver 0.3.0",
+ "embedded-io-async 0.7.0",
+ "heapless 0.9.4",
+ "portable-atomic",
 ]
 
 [[package]]
@@ -1138,6 +1182,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "embassy-usb-driver"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "709b49b63e9d407dec4a3fb227d212f0469d885ecf0496fb7a2dc1dbbdd678c7"
+dependencies = [
+ "defmt 1.2.0",
+]
+
+[[package]]
 name = "embassy-usb-synopsys-otg"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1147,7 +1200,7 @@ dependencies = [
  "defmt 1.2.0",
  "embassy-sync 0.8.0",
  "embassy-time",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "portable-atomic",
 ]
 
@@ -1161,7 +1214,7 @@ dependencies = [
  "defmt 1.2.0",
  "embassy-sync 0.8.0",
  "embassy-time",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "portable-atomic",
 ]
 
@@ -1425,7 +1478,7 @@ dependencies = [
  "embassy-embedded-hal",
  "embassy-futures",
  "embassy-sync 0.8.0",
- "embassy-usb-driver",
+ "embassy-usb-driver 0.2.2",
  "embassy-usb-synopsys-otg 0.3.3",
  "embedded-can",
  "embedded-hal 1.0.0",
@@ -2023,6 +2076,7 @@ version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
 dependencies = [
+ "defmt 1.2.0",
  "hash32",
  "serde_core",
  "stable_deref_trait",
@@ -2330,7 +2384,7 @@ dependencies = [
  "embassy-stm32f469i-disco",
  "embassy-sync 0.8.0",
  "embassy-time",
- "embassy-usb",
+ "embassy-usb 0.7.0",
  "embassy-usb-synopsys-otg 0.4.0",
  "embedded-graphics",
  "heapless 0.9.4",
@@ -2630,6 +2684,12 @@ dependencies = [
  "wasi",
  "windows-sys",
 ]
+
+[[package]]
+name = "mutex-traits"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3929f2b5633d29cf7b6624992e5f3c1e9334f1193423e12d17be4faf678cde3f"
 
 [[package]]
 name = "nb"
@@ -3908,6 +3968,15 @@ dependencies = [
  "group",
  "hybrid-array",
  "primefield",
+]
+
+[[package]]
+name = "xarxa-driver"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "62f8d7643968c61ee94501a2ca16fe40d24354aeaa17168422000567056f9a15"
+dependencies = [
+ "document-features",
 ]
 
 [[package]]
